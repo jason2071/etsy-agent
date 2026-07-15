@@ -3,84 +3,306 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Niche Research Assistant — Etsy API app</title>
+    <title>Niche Research Assistant — Etsy niche research, ranked by momentum</title>
+    <meta
+      name="description"
+      content="A personal, read-only tool that searches active Etsy listings and ranks them by favorites-per-day to gauge demand and pricing before designing digital products."
+    />
     <style>
       :root {
-        --bg: #f6f5f3;
-        --panel: #fff;
+        --bg: #f7f5f2;
+        --panel: #ffffff;
         --ink: #1f1d1a;
         --muted: #6b6660;
-        --accent: #d5641e;
-        --border: #e4e0da;
+        --accent: #e0691f;
+        --accent-ink: #ffffff;
+        --chip: #f0e7dd;
+        --border: #e6e1da;
+        --ok: #2f7d55;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #17150f; --panel: #211e17; --ink: #ece7df;
-          --muted: #9c958a; --border: #322d24;
+          --bg: #15130e;
+          --panel: #201d16;
+          --ink: #ece7df;
+          --muted: #9c958a;
+          --accent: #f0781f;
+          --chip: #2c2820;
+          --border: #322d24;
+          --ok: #5fbd8a;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4);
         }
       }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
-        margin: 0; background: var(--bg); color: var(--ink);
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
-      .wrap { max-width: 680px; margin: 0 auto; padding: 48px 20px; }
-      h1 { font-size: 1.8rem; margin: 0 0 4px; }
-      .tag { color: var(--accent); font-weight: 600; }
-      .lede { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
-      .card {
-        background: var(--panel); border: 1px solid var(--border);
-        border-radius: 12px; padding: 20px 24px; margin: 16px 0;
-      }
-      h2 { font-size: 1.05rem; margin: 0 0 8px; }
-      ul { margin: 8px 0 0; padding-left: 20px; }
-      li { margin: 4px 0; }
-      code {
-        background: rgba(128,128,128,.15); padding: 1px 6px;
-        border-radius: 5px; font-size: 0.9em;
-      }
-      footer { color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
       a { color: var(--accent); }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        text-align: center;
+        padding: 72px 20px 56px;
+        background:
+          radial-gradient(60% 120% at 50% -10%, rgba(224, 105, 31, 0.16), transparent 60%);
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--chip);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.1;
+        margin: 0 auto 14px;
+        max-width: 16ch;
+      }
+      .lede {
+        color: var(--muted);
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
+        max-width: 52ch;
+        margin: 0 auto 26px;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { border-color: var(--border); color: var(--ink); background: var(--panel); }
+
+      /* Sections */
+      section { padding: 40px 0; }
+      h2 {
+        font-size: 1.5rem;
+        margin: 0 0 6px;
+        text-align: center;
+      }
+      .sub {
+        color: var(--muted);
+        text-align: center;
+        margin: 0 auto 28px;
+        max-width: 46ch;
+      }
+
+      /* Feature grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .icon {
+        width: 38px; height: 38px;
+        display: grid; place-items: center;
+        border-radius: 10px;
+        background: var(--chip);
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      /* Demo panel */
+      .demo {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .demo-bar {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+      .demo-body { padding: 18px; }
+      .bubble {
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+      }
+      .bubble.user { background: var(--chip); }
+      .bubble.bot { border: 1px solid var(--border); }
+      .bubble .who {
+        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--muted); display: block; margin-bottom: 4px;
+      }
+      .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+      .stat {
+        font-size: 0.8rem;
+        background: var(--chip);
+        border-radius: 8px;
+        padding: 4px 10px;
+      }
+      .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag {
+        font-size: 0.75rem; color: var(--accent);
+        border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px;
+      }
+
+      /* Scope / honesty box */
+      .scope {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .scope ul { margin: 0; padding-left: 0; list-style: none; }
+      .scope li { padding: 7px 0; padding-left: 28px; position: relative; }
+      .scope li::before {
+        content: "✓"; color: var(--ok); font-weight: 700;
+        position: absolute; left: 0;
+      }
+      code {
+        background: var(--chip);
+        padding: 1px 6px; border-radius: 6px; font-size: 0.88em;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        padding: 40px 20px 56px;
+        border-top: 1px solid var(--border);
+        margin-top: 20px;
+      }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <h1>Niche Research Assistant</h1>
-      <p class="lede">
-        A <span class="tag">personal, read-only</span> tool that helps me research
-        Etsy niches before designing digital products.
-      </p>
+    <header class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Etsy Open API v3 · personal tool</span>
+        <h1>Read an Etsy niche before you design for it</h1>
+        <p class="lede">
+          Niche Research Assistant searches active listings and ranks them by
+          <strong>momentum</strong> — favorites gained per day — so you can see
+          demand, pricing, and recurring angles at a glance.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#how">How it works</a>
+          <a class="btn btn-ghost" href="https://github.com/jason2071/etsy-agent">View on GitHub</a>
+        </div>
+      </div>
+    </header>
 
-      <div class="card">
+    <main class="wrap">
+      <section id="what">
         <h2>What it does</h2>
-        <ul>
-          <li>Searches active Etsy listings for a keyword I type in plain language.</li>
-          <li>Ranks the results by momentum — favorites gained per day — to gauge demand.</li>
-          <li>Summarizes the price range, median price, and the tags that recur in a niche.</li>
-        </ul>
-      </div>
+        <p class="sub">Ask about a niche in plain language. Get a demand + pricing read.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🔎</div>
+            <h3>Search a niche</h3>
+            <p>Type a keyword like “digital planner templates.” It pulls active listings from the Etsy API.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📈</div>
+            <h3>Rank by momentum</h3>
+            <p>Scores each listing by favorites per day to surface what is gaining traction — not just what is old and popular.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🏷️</div>
+            <h3>Summarize the market</h3>
+            <p>Reports median / min / max price and the tags that recur across the sample, so you know where a niche sits.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="card">
+      <section id="how">
+        <h2>See it in action</h2>
+        <p class="sub">One question in, a structured read of the niche out.</p>
+        <div class="demo">
+          <div class="demo-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span style="margin-left:6px">niche-research-assistant</span>
+          </div>
+          <div class="demo-body">
+            <div class="bubble user">
+              <span class="who">you</span>
+              digital planner templates — is it worth entering?
+            </div>
+            <div class="bubble bot">
+              <span class="who">assistant</span>
+              Solid, crowded niche. Demand is real but you’ll compete on angle and price.
+              <div class="stats">
+                <span class="stat">median&nbsp;<strong>$8.50</strong></span>
+                <span class="stat">range&nbsp;$3–$24</span>
+                <span class="stat">top momentum&nbsp;<strong>12 favs/day</strong></span>
+              </div>
+              <div class="tags">
+                <span class="tag">planner</span>
+                <span class="tag">goodnotes</span>
+                <span class="tag">digital</span>
+                <span class="tag">2026</span>
+                <span class="tag">undated</span>
+              </div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--muted);margin:4px 0 0">
+              Illustrative example. Favorites are a demand proxy, not sales.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="scope">
         <h2>How it uses the Etsy API</h2>
-        <ul>
-          <li>Calls the public <code>findAllListingsActive</code> endpoint only.</li>
-          <li>Read-only: it never writes, edits, or lists on my behalf.</li>
-          <li>No access to private data, sales figures, or other users' shops.</li>
-          <li>Favorites are treated as a demand proxy, not sales.</li>
-        </ul>
-      </div>
+        <p class="sub">A narrow, read-only footprint — by design.</p>
+        <div class="scope">
+          <ul>
+            <li>Calls the public <code>findAllListingsActive</code> endpoint only.</li>
+            <li><strong>Read-only</strong> — never creates, edits, or lists on anyone’s behalf.</li>
+            <li>No access to private data, sales figures, or other users’ shops.</li>
+            <li>Favorites are treated as a demand proxy, not sales.</li>
+            <li>Used by one person for personal product research — not commercial, not public-facing.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
 
-      <div class="card">
-        <h2>Who uses it</h2>
-        <p>Just me. It is a small command-line and web tool for my own product research,
-          not a commercial or public-facing service.</p>
-      </div>
-
-      <footer>
-        Built for the Etsy Open API v3. Source is kept in a private repository;
-        this page describes the app for API review.
-      </footer>
-    </div>
+    <footer>
+      Niche Research Assistant · built for the Etsy Open API v3.<br />
+      Source is kept in a private repository; this page describes the app for API review.
+    </footer>
   </body>
 </html>
