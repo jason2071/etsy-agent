@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Niche Research Assistant — Etsy API app</title>
+    <style>
+      :root {
+        --bg: #f6f5f3;
+        --panel: #fff;
+        --ink: #1f1d1a;
+        --muted: #6b6660;
+        --accent: #d5641e;
+        --border: #e4e0da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17150f; --panel: #211e17; --ink: #ece7df;
+          --muted: #9c958a; --border: #322d24;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 48px 20px; }
+      h1 { font-size: 1.8rem; margin: 0 0 4px; }
+      .tag { color: var(--accent); font-weight: 600; }
+      .lede { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 12px; padding: 20px 24px; margin: 16px 0;
+      }
+      h2 { font-size: 1.05rem; margin: 0 0 8px; }
+      ul { margin: 8px 0 0; padding-left: 20px; }
+      li { margin: 4px 0; }
+      code {
+        background: rgba(128,128,128,.15); padding: 1px 6px;
+        border-radius: 5px; font-size: 0.9em;
+      }
+      footer { color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Niche Research Assistant</h1>
+      <p class="lede">
+        A <span class="tag">personal, read-only</span> tool that helps me research
+        Etsy niches before designing digital products.
+      </p>
+
+      <div class="card">
+        <h2>What it does</h2>
+        <ul>
+          <li>Searches active Etsy listings for a keyword I type in plain language.</li>
+          <li>Ranks the results by momentum — favorites gained per day — to gauge demand.</li>
+          <li>Summarizes the price range, median price, and the tags that recur in a niche.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>How it uses the Etsy API</h2>
+        <ul>
+          <li>Calls the public <code>findAllListingsActive</code> endpoint only.</li>
+          <li>Read-only: it never writes, edits, or lists on my behalf.</li>
+          <li>No access to private data, sales figures, or other users' shops.</li>
+          <li>Favorites are treated as a demand proxy, not sales.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Who uses it</h2>
+        <p>Just me. It is a small command-line and web tool for my own product research,
+          not a commercial or public-facing service.</p>
+      </div>
+
+      <footer>
+        Built for the Etsy Open API v3. Source is kept in a private repository;
+        this page describes the app for API review.
+      </footer>
+    </div>
+  </body>
+</html>
